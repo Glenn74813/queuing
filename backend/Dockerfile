@@ -6,7 +6,7 @@ RUN mvn -B -q dependency:go-offline
 COPY src ./src
 RUN mvn -B -q package -DskipTests
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN groupadd --system qms && useradd --system --gid qms --home /opt/qms qms \
     && mkdir -p /opt/qms/data/media /opt/qms/data/reports && chown -R qms:qms /opt/qms
 WORKDIR /opt/qms
