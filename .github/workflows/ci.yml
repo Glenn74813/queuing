@@ -25,7 +25,7 @@ jobs:
       - name: Build and test (unit + integration, embedded PostgreSQL)
         working-directory: backend
         run: mvn -B verify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backend-test-reports
@@ -45,7 +45,7 @@ jobs:
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: mvn -B -Psecurity-scan -DskipTests verify
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dependency-check-report
@@ -176,7 +176,7 @@ jobs:
         env:
           E2E_BROWSER_CHANNEL: ""
         run: npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
